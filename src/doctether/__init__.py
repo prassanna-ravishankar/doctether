@@ -16,6 +16,7 @@ from .file_ops import (
     move_file_to_storage,
     create_symlink,
     detect_git_repository,
+    add_gitignore_pattern,
     cleanup_on_failure,
     FileOperationError,
 )
@@ -94,6 +95,11 @@ def register(
                 symlink_path=str(symlink_path),
                 repository_path=git_repo
             )
+            
+            # Step 8: Update .gitignore if in a git repository
+            if git_repo:
+                if add_gitignore_pattern(git_repo):
+                    typer.echo("✓ Added **-doctether.md to .gitignore")
             
             # Success!
             typer.echo(f"✅ Tethered: {symlink_path}")

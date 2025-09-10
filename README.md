@@ -12,7 +12,7 @@ When you generate documentation with LLMs (ChatGPT, Claude, etc.) directly in yo
 **doctether** solves this by:
 - Moving files to centralized storage (`~/.doctether/storage/`)
 - Creating symlinks in the original location (so files stay accessible)  
-- Auto-ignoring symlinks from git (clean `git status`)
+- Auto-ignoring symlinks from git (automatic `.gitignore` management)
 - Enabling search across all your projects
 
 Your workflow stays the same, but git stays clean.
@@ -43,6 +43,7 @@ echo "# My LLM-generated spec" > feature-spec.md
 # 2. Register it with doctether  
 dt register feature-spec.md
 # → File moved to storage, symlink created as feature-spec-doctether.md
+# → Automatically adds **-doctether.md to .gitignore
 
 # 3. Verify it worked
 dt list
@@ -57,10 +58,7 @@ git status
 # → Clean! (symlinks auto-ignored)
 ```
 
-**Add to your `.gitignore`:**
-```gitignore
-*-doctether.*
-```
+**Note:** doctether automatically adds `**-doctether.md` to your `.gitignore` file when registering files in git repositories.
 
 ## Core Commands
 
@@ -69,8 +67,12 @@ Move a file to storage and create a symlink.
 
 ```bash
 dt register my-document.md
-# → Creates my-document-doctether.md symlink
-# → Original file moved to ~/.doctether/storage/
+# 🔗 Registering file: my-document.md
+# 📁 Moving to storage: my-document_20250910_154206.md
+# 🔗 Creating symlink: /project/my-document-doctether.md
+# ✓ Added **-doctether.md to .gitignore
+# ✅ Tethered: /project/my-document-doctether.md
+# 📂 Repository: /project
 ```
 
 ### `dt list`  

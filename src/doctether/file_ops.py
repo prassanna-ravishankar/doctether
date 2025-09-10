@@ -191,6 +191,51 @@ def validate_file_for_registration(file_path: str) -> Tuple[bool, str]:
     return True, ""
 
 
+def add_gitignore_pattern(git_repo_path: str, pattern: str = "**-doctether.md") -> bool:
+    """
+    Add doctether pattern to .gitignore if not already present.
+    
+    Args:
+        git_repo_path: Path to the git repository root
+        pattern: Pattern to add to .gitignore
+        
+    Returns:
+        True if pattern was added, False if already present or on error
+    """
+    gitignore_path = Path(git_repo_path) / ".gitignore"
+    
+    try:
+        # Read existing .gitignore or create empty content
+        if gitignore_path.exists():
+            with open(gitignore_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+        else:
+            content = ""
+        
+        # Check if pattern already exists (exact match or similar patterns)
+        lines = content.splitlines()
+        for line in lines:
+            line = line.strip()
+            if line == pattern or line == "*-doctether.*" or line == "*-doctether.md":
+                return False  # Pattern already exists
+        
+        # Add the pattern
+        if content and not content.endswith('\n'):
+            content += '\n'
+        
+        content += f"\n# Ignore doctether symlinks\n{pattern}\n"
+        
+        # Write back to .gitignore
+        with open(gitignore_path, 'w', encoding='utf-8') as f:
+            f.write(content)
+        
+        return True
+        
+    except Exception:
+        # Best effort - don't fail registration if gitignore fails
+        return False
+
+
 def cleanup_on_failure(storage_path: Optional[Path] = None, symlink_path: Optional[Path] = None):
     """
     Clean up files in case of registration failure.

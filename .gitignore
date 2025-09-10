@@ -218,3 +218,6 @@ __marimo__/
 # specifc to this project
 test-document.md
 doctether.md
+
+# Ignore doctether symlinks
+**-doctether.md
