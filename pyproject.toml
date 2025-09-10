@@ -1,0 +1,33 @@
+[project]
+name = "doctether"
+version = "1.0.0"
+description = "A CLI tool for managing LLM-generated documents by decoupling them from git repositories"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Prassanna Ravishankar", email = "me@parassanna.io" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.17.4",
+]
+keywords = ["cli", "documentation", "llm", "git", "symlink", "developer-tools"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development",
+    "Topic :: Text Processing :: General",
+]
+
+[project.scripts]
+doctether = "doctether:main"
+dt = "doctether:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
